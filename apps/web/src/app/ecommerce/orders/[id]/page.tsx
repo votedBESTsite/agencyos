@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="orders" title="Order detail" fields={['orderNumber','customerEmail','status','total','paymentStatus','transactionId']}/>}

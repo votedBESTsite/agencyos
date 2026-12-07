@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="coupons" title="Coupons" fields={['code','kind','value','expiresAt','usageCount','usageLimit']}/>}

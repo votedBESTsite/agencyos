@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="reviews" title="Reviews" fields={['productId','rating','title','review','approved','createdAt']}/>}

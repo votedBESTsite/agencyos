@@ -1,0 +1,3 @@
+export interface ProductEntity{id:string;tenantId:string;categoryId:string|null;name:string;slug:string;sku:string;description:string|null;price:string;cost:string|null;status:string;isDigital:boolean;deletedAt:Date|null;createdAt:Date;updatedAt:Date}
+export interface InventoryEntity{id:string;tenantId:string;productId:string;quantityOnHand:number;quantityReserved:number;quantityAvailable:number;reorderLevel:number}
+export interface EcommerceOrderEntity{id:string;tenantId:string;orderNumber:string;customerId:string|null;customerEmail:string;status:string;currency:string;subtotal:string;tax:string;discount:string;shipping:string;total:string;createdAt:Date}

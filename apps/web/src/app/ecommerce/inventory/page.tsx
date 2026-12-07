@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="inventory" title="Inventory" fields={['name','sku','quantityOnHand','quantityReserved','quantityAvailable','reorderLevel']}/>}
