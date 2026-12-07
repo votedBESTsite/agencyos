@@ -1,0 +1,1 @@
+import{ApiProperty}from'@nestjs/swagger';import{IsBoolean,IsOptional,IsString,MaxLength}from'class-validator';export class CreateCommentDto{@ApiProperty()@IsString()@MaxLength(12000)body!:string;@ApiProperty({default:false})@IsOptional()@IsBoolean()isInternal=false}

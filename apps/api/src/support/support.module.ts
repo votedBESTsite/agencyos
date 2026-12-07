@@ -1,0 +1,1 @@
+import{Module}from'@nestjs/common';import{SupportService}from'./support.service';import{TicketsController,SupportDashboardController,KnowledgeController}from'./support.controller';@Module({providers:[SupportService],controllers:[TicketsController,SupportDashboardController,KnowledgeController]})export class SupportModule{}
