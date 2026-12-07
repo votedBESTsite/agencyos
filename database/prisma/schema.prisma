@@ -1,65 +1,61 @@
-generator client {
-  provider = "prisma-client-js"
-}
-
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-
 model Tenant {
-  id            String          @id @default(cuid())
-  name          String
-  slug          String          @unique
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
-  users         User[]
-  roles         Role[]
-  sessions      Session[]
-  apiKeys       ApiKey[]
-  companies     Company[]
-  contacts      Contact[]
-  leads         Lead[]
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  users User[]
+  roles Role[]
+  sessions Session[]
+  apiKeys ApiKey[]
+  companies Company[]
+  contacts Contact[]
+  leads Lead[]
   opportunities Opportunity[]
-  activities    Activity[]
-  notes         Note[]
-  auditLogs     AuditLog[]
-  projects      Project[]
-  tasks         Task[]
-  milestones    Milestone[]
-  sprints       Sprint[]
-  timeEntries   TimeEntry[]
-  documents     Document[]
-  proposals     Proposal[]
-  contracts     Contract[]
+  activities Activity[]
+  notes Note[]
+  auditLogs AuditLog[]
+  projects Project[]
+  tasks Task[]
+  milestones Milestone[]
+  sprints Sprint[]
+  timeEntries TimeEntry[]
+  documents Document[]
+  proposals Proposal[]
+  contracts Contract[]
+  plans Plan[]
+  invoices Invoice[]
+  payments Payment[]
+  subscriptions Subscription[]
   @@index([createdAt])
 }
 
 model User {
-  id                   String          @id @default(cuid())
-  tenantId             String
-  tenant               Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  email                String
-  passwordHash         String
-  firstName            String
-  lastName             String
-  isActive             Boolean         @default(true)
-  emailVerifiedAt      DateTime?
-  passwordResetToken   String?         @unique
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  email String
+  passwordHash String
+  firstName String
+  lastName String
+  isActive Boolean @default(true)
+  emailVerifiedAt DateTime?
+  passwordResetToken String? @unique
   passwordResetExpires DateTime?
-  verificationToken    String?         @unique
-  createdAt            DateTime        @default(now())
-  updatedAt            DateTime        @updatedAt
-  roles                UserRole[]
-  sessions             Session[]
-  apiKeys              ApiKey[]
-  auditLogs            AuditLog[]
-  assignedTasks        Task[]          @relation("TaskAssignee")
-  timeEntries          TimeEntry[]
-  uploadedDocuments    Document[]      @relation("DocumentUploader")
-  createdVersions      DocumentVersion[]
-  proposals            Proposal[]      @relation("ProposalCreator")
-  contracts            Contract[]      @relation("ContractCreator")
+  verificationToken String? @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  roles UserRole[]
+  sessions Session[]
+  apiKeys ApiKey[]
+  auditLogs AuditLog[]
+  assignedTasks Task[] @relation("TaskAssignee")
+  timeEntries TimeEntry[]
+  uploadedDocuments Document[] @relation("DocumentUploader")
+  createdVersions DocumentVersion[]
+  proposals Proposal[] @relation("ProposalCreator")
+  contracts Contract[] @relation("ContractCreator")
+  payments Payment[]
   @@unique([tenantId, id])
   @@unique([tenantId, email])
   @@index([tenantId, isActive])
@@ -67,15 +63,15 @@ model User {
 }
 
 model Role {
-  id          String           @id @default(cuid())
-  tenantId    String?
-  tenant      Tenant?          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  name        String
+  id String @id @default(cuid())
+  tenantId String?
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name String
   description String?
-  isSystem    Boolean          @default(false)
-  users       UserRole[]
+  isSystem Boolean @default(false)
+  users UserRole[]
   permissions RolePermission[]
-  createdAt   DateTime         @default(now())
+  createdAt DateTime @default(now())
   @@unique([tenantId, name])
   @@index([tenantId])
 }
@@ -86,80 +82,189 @@ model Session { id String @id @default(cuid()) tenantId String tenant Tenant @re
 model ApiKey { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) userId String? user User? @relation(fields: [userId], references: [id], onDelete: SetNull) name String keyHash String @unique lastUsedAt DateTime? expiresAt DateTime? createdAt DateTime @default(now()) @@index([tenantId]) }
 
 model Company {
-  id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) name String domain String? industry String? phone String? website String? address String? description String? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt
-  contacts Contact[] leads Lead[] opportunities Opportunity[] notes Note[] projects Project[] proposals Proposal[] contracts Contract[]
-  @@unique([tenantId,id]) @@index([tenantId,name]) @@index([tenantId,domain]) @@index([tenantId,createdAt])
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name String
+  domain String?
+  industry String?
+  phone String?
+  website String?
+  address String?
+  description String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  contacts Contact[]
+  leads Lead[]
+  opportunities Opportunity[]
+  notes Note[]
+  projects Project[]
+  proposals Proposal[]
+  contracts Contract[]
+  subscriptions Subscription[]
+  invoices Invoice[]
+  @@unique([tenantId, id])
+  @@index([tenantId, name])
+  @@index([tenantId, domain])
+  @@index([tenantId, createdAt])
 }
 model Contact {
-  id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) companyId String? company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull) firstName String lastName String email String? phone String? title String? description String? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt
-  notes Note[] proposals Proposal[] contracts Contract[]
-  @@unique([tenantId,id]) @@index([tenantId,email]) @@index([tenantId,lastName,firstName]) @@index([tenantId,companyId]) @@index([tenantId,createdAt])
-}
-model Lead { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) companyId String? company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull) firstName String lastName String email String? phone String? source String? status String @default("NEW") description String? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt notes Note[] @@unique([tenantId,id]) @@index([tenantId,status]) @@index([tenantId,email]) @@index([tenantId,createdAt]) }
-model Opportunity { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) companyId String? company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull) name String stage String @default("PROSPECTING") amount Decimal? @db.Decimal(14,2) currency String @default("USD") probability Int @default(0) expectedCloseAt DateTime? description String? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt notes Note[] @@unique([tenantId,id]) @@index([tenantId,stage]) @@index([tenantId,expectedCloseAt]) @@index([tenantId,createdAt]) }
-model Activity { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) type String @default("TASK") subject String description String? relatedType String? relatedId String? dueAt DateTime? completedAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@index([tenantId,type]) @@index([tenantId,relatedType,relatedId]) @@index([tenantId,dueAt]) }
-model Note { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) title String content String relatedType String? relatedId String? companyId String? company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull) contactId String? contact Contact? @relation(fields:[tenantId,contactId],references:[tenantId,id],onDelete:SetNull) leadId String? lead Lead? @relation(fields:[tenantId,leadId],references:[tenantId,id],onDelete:SetNull) opportunityId String? opportunity Opportunity? @relation(fields:[tenantId,opportunityId],references:[tenantId,id],onDelete:SetNull) createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@index([tenantId,relatedType,relatedId]) @@index([tenantId,createdAt]) }
-model AuditLog { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) actorId String? actor User? @relation(fields:[tenantId,actorId],references:[tenantId,id],onDelete:SetNull) action String entity String entityId String metadata Json? createdAt DateTime @default(now()) @@index([tenantId,createdAt]) @@index([tenantId,entity,entityId]) @@index([actorId]) }
-
-model Project { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) companyId String? company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull) name String description String? status String @default("PLANNED") budget Decimal? @db.Decimal(14,2) startDate DateTime? dueDate DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt tasks Task[] milestones Milestone[] sprints Sprint[] documents Document[] @@unique([tenantId,id]) @@index([tenantId,status]) @@index([tenantId,name]) @@index([tenantId,dueDate]) @@index([tenantId,createdAt]) }
-model Task { id String @id @default(cuid()) tenantId String projectId String project Project @relation(fields:[tenantId,projectId],references:[tenantId,id],onDelete:Cascade) sprintId String? sprint Sprint? @relation(fields:[tenantId,sprintId],references:[tenantId,id],onDelete:SetNull) assignedToId String? assignee User? @relation("TaskAssignee",fields:[tenantId,assignedToId],references:[tenantId,id],onDelete:SetNull) title String description String? priority String @default("MEDIUM") status String @default("TODO") dueDate DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt timeEntries TimeEntry[] documents Document[] @@unique([tenantId,id]) @@index([tenantId,projectId,status]) @@index([tenantId,assignedToId,status]) @@index([tenantId,dueDate]) @@index([tenantId,createdAt]) }
-model Milestone { id String @id @default(cuid()) tenantId String projectId String project Project @relation(fields:[tenantId,projectId],references:[tenantId,id],onDelete:Cascade) name String dueDate DateTime? completedAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId,id]) @@index([tenantId,projectId,dueDate]) }
-model Sprint { id String @id @default(cuid()) tenantId String projectId String project Project @relation(fields:[tenantId,projectId],references:[tenantId,id],onDelete:Cascade) name String startDate DateTime endDate DateTime tasks Task[] createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId,id]) @@index([tenantId,projectId,startDate,endDate]) }
-model TimeEntry { id String @id @default(cuid()) tenantId String taskId String task Task @relation(fields:[tenantId,taskId],references:[tenantId,id],onDelete:Cascade) userId String user User @relation(fields:[tenantId,userId],references:[tenantId,id],onDelete:Cascade) hours Decimal @db.Decimal(8,2) billable Boolean @default(true) notes String? entryDate DateTime createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@index([tenantId,userId,entryDate]) @@index([tenantId,taskId,entryDate]) @@index([tenantId,entryDate]) }
-model Document { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade) projectId String? project Project? @relation(fields:[tenantId,projectId],references:[tenantId,id],onDelete:SetNull) taskId String? task Task? @relation(fields:[tenantId,taskId],references:[tenantId,id],onDelete:SetNull) uploadedById String uploadedBy User @relation("DocumentUploader",fields:[tenantId,uploadedById],references:[tenantId,id],onDelete:Restrict) name String mimeType String size Int storageKey String versions DocumentVersion[] createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId,id]) @@index([tenantId,projectId,createdAt]) @@index([tenantId,taskId,createdAt]) }
-model DocumentVersion { id String @id @default(cuid()) tenantId String documentId String document Document @relation(fields:[tenantId,documentId],references:[tenantId,id],onDelete:Cascade) version Int name String mimeType String size Int storageKey String createdById String createdBy User @relation(fields:[tenantId,createdById],references:[tenantId,id],onDelete:Restrict) createdAt DateTime @default(now()) @@unique([tenantId,documentId,version]) @@index([tenantId,documentId,createdAt]) }
-
-model Proposal {
   id String @id @default(cuid())
   tenantId String
-  tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   companyId String?
-  company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull)
-  contactId String?
-  contact Contact? @relation(fields:[tenantId,contactId],references:[tenantId,id],onDelete:SetNull)
-  createdById String
-  createdBy User @relation("ProposalCreator",fields:[tenantId,createdById],references:[tenantId,id],onDelete:Restrict)
-  title String
-  content String
+  company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull)
+  firstName String
+  lastName String
+  email String?
+  phone String?
+  title String?
+  description String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  notes Note[]
+  proposals Proposal[]
+  contracts Contract[]
+  @@unique([tenantId, id])
+  @@index([tenantId, email])
+  @@index([tenantId, lastName, firstName])
+  @@index([tenantId, companyId])
+  @@index([tenantId, createdAt])
+}
+model Lead {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  companyId String?
+  company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull)
+  firstName String
+  lastName String
+  email String?
+  phone String?
+  source String?
+  status String @default("NEW")
+  description String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  notes Note[]
+  @@unique([tenantId, id])
+  @@index([tenantId, status])
+  @@index([tenantId, email])
+  @@index([tenantId, createdAt])
+}
+model Opportunity {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  companyId String?
+  company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull)
+  name String
+  stage String @default("PROSPECTING")
   amount Decimal? @db.Decimal(14,2)
   currency String @default("USD")
-  status String @default("DRAFT")
-  sentAt DateTime?
-  viewedAt DateTime?
-  decidedAt DateTime?
-  expiresAt DateTime?
+  probability Int @default(0)
+  expectedCloseAt DateTime?
+  description String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  contracts Contract[]
-  @@unique([tenantId,id])
-  @@index([tenantId,status,createdAt])
-  @@index([tenantId,companyId])
-  @@index([tenantId,contactId])
+  notes Note[]
+  @@unique([tenantId, id])
+  @@index([tenantId, stage])
+  @@index([tenantId, expectedCloseAt])
+  @@index([tenantId, createdAt])
 }
+model Activity { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) type String @default("TASK") subject String description String? relatedType String? relatedId String? dueAt DateTime? completedAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@index([tenantId, type]) @@index([tenantId, relatedType, relatedId]) @@index([tenantId, dueAt]) }
+model Note { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) title String content String relatedType String? relatedId String? companyId String? company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull) contactId String? contact Contact? @relation(fields: [tenantId, contactId], references: [tenantId, id], onDelete: SetNull) leadId String? lead Lead? @relation(fields: [tenantId, leadId], references: [tenantId, id], onDelete: SetNull) opportunityId String? opportunity Opportunity? @relation(fields: [tenantId, opportunityId], references: [tenantId, id], onDelete: SetNull) createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@index([tenantId, relatedType, relatedId]) @@index([tenantId, createdAt]) }
+model AuditLog { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) actorId String? actor User? @relation(fields: [tenantId, actorId], references: [tenantId, id], onDelete: SetNull) action String entity String entityId String metadata Json? createdAt DateTime @default(now()) @@index([tenantId, createdAt]) @@index([tenantId, entity, entityId]) @@index([actorId]) }
 
-model Contract {
+model Project { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) companyId String? company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull) name String description String? status String @default("PLANNED") budget Decimal? @db.Decimal(14,2) startDate DateTime? dueDate DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt tasks Task[] milestones Milestone[] sprints Sprint[] documents Document[] @@unique([tenantId, id]) @@index([tenantId, status]) @@index([tenantId, name]) @@index([tenantId, dueDate]) @@index([tenantId, createdAt]) }
+model Task { id String @id @default(cuid()) tenantId String projectId String project Project @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade) sprintId String? sprint Sprint? @relation(fields: [tenantId, sprintId], references: [tenantId, id], onDelete: SetNull) assignedToId String? assignee User? @relation("TaskAssignee", fields: [tenantId, assignedToId], references: [tenantId, id], onDelete: SetNull) title String description String? priority String @default("MEDIUM") status String @default("TODO") dueDate DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt timeEntries TimeEntry[] documents Document[] @@unique([tenantId, id]) @@index([tenantId, projectId, status]) @@index([tenantId, assignedToId, status]) @@index([tenantId, dueDate]) @@index([tenantId, createdAt]) }
+model Milestone { id String @id @default(cuid()) tenantId String projectId String project Project @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade) name String dueDate DateTime? completedAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId, id]) @@index([tenantId, projectId, dueDate]) }
+model Sprint { id String @id @default(cuid()) tenantId String projectId String project Project @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade) name String startDate DateTime endDate DateTime tasks Task[] createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId, id]) @@index([tenantId, projectId, startDate, endDate]) }
+model TimeEntry { id String @id @default(cuid()) tenantId String taskId String task Task @relation(fields: [tenantId, taskId], references: [tenantId, id], onDelete: Cascade) userId String user User @relation(fields: [tenantId, userId], references: [tenantId, id], onDelete: Cascade) hours Decimal @db.Decimal(8,2) billable Boolean @default(true) notes String? entryDate DateTime createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@index([tenantId, userId, entryDate]) @@index([tenantId, taskId, entryDate]) @@index([tenantId, entryDate]) }
+model Document { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) projectId String? project Project? @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: SetNull) taskId String? task Task? @relation(fields: [tenantId, taskId], references: [tenantId, id], onDelete: SetNull) uploadedById String uploadedBy User @relation("DocumentUploader", fields: [tenantId, uploadedById], references: [tenantId, id], onDelete: Restrict) name String mimeType String size Int storageKey String versions DocumentVersion[] createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId, id]) @@index([tenantId, projectId, createdAt]) @@index([tenantId, taskId, createdAt]) }
+model DocumentVersion { id String @id @default(cuid()) tenantId String documentId String document Document @relation(fields: [tenantId, documentId], references: [tenantId, id], onDelete: Cascade) version Int name String mimeType String size Int storageKey String createdById String createdBy User @relation(fields: [tenantId, createdById], references: [tenantId, id], onDelete: Restrict) createdAt DateTime @default(now()) @@unique([tenantId, documentId, version]) @@index([tenantId, documentId, createdAt]) }
+
+model Proposal { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) companyId String? company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull) contactId String? contact Contact? @relation(fields: [tenantId, contactId], references: [tenantId, id], onDelete: SetNull) createdById String createdBy User @relation("ProposalCreator", fields: [tenantId, createdById], references: [tenantId, id], onDelete: Restrict) title String content String amount Decimal? @db.Decimal(14,2) currency String @default("USD") status String @default("DRAFT") sentAt DateTime? viewedAt DateTime? decidedAt DateTime? expiresAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt contracts Contract[] @@unique([tenantId, id]) @@index([tenantId, status, createdAt]) @@index([tenantId, companyId]) @@index([tenantId, contactId]) }
+model Contract { id String @id @default(cuid()) tenantId String tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade) proposalId String? proposal Proposal? @relation(fields: [tenantId, proposalId], references: [tenantId, id], onDelete: SetNull) companyId String? company Company? @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull) contactId String? contact Contact? @relation(fields: [tenantId, contactId], references: [tenantId, id], onDelete: SetNull) createdById String createdBy User @relation("ContractCreator", fields: [tenantId, createdById], references: [tenantId, id], onDelete: Restrict) title String content String status String @default("DRAFT") documentKey String? signatureRequestId String? signedAt DateTime? expiresAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt @@unique([tenantId, id]) @@index([tenantId, status, createdAt]) @@index([tenantId, companyId]) @@index([tenantId, proposalId]) }
+
+model Plan {
   id String @id @default(cuid())
   tenantId String
-  tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
-  proposalId String?
-  proposal Proposal? @relation(fields:[tenantId,proposalId],references:[tenantId,id],onDelete:SetNull)
-  companyId String?
-  company Company? @relation(fields:[tenantId,companyId],references:[tenantId,id],onDelete:SetNull)
-  contactId String?
-  contact Contact? @relation(fields:[tenantId,contactId],references:[tenantId,id],onDelete:SetNull)
-  createdById String
-  createdBy User @relation("ContractCreator",fields:[tenantId,createdById],references:[tenantId,id],onDelete:Restrict)
-  title String
-  content String
-  status String @default("DRAFT")
-  documentKey String?
-  signatureRequestId String?
-  signedAt DateTime?
-  expiresAt DateTime?
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name String
+  description String?
+  price Decimal @db.Decimal(14,2)
+  currency String @default("USD")
+  interval String @default("MONTHLY")
+  stripePriceId String?
+  isActive Boolean @default(true)
+  subscriptions Subscription[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  @@unique([tenantId,id])
-  @@index([tenantId,status,createdAt])
-  @@index([tenantId,companyId])
-  @@index([tenantId,proposalId])
+  @@unique([tenantId, id])
+  @@unique([tenantId, name])
+  @@index([tenantId, isActive])
+}
+model Subscription {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  planId String
+  plan Plan @relation(fields: [tenantId, planId], references: [tenantId, id], onDelete: Restrict)
+  companyId String
+  company Company @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: Cascade)
+  status String @default("ACTIVE")
+  startsAt DateTime
+  endsAt DateTime?
+  stripeSubscriptionId String?
+  cancelledAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([tenantId, id])
+  @@unique([tenantId, stripeSubscriptionId])
+  @@index([tenantId, status, endsAt])
+  @@index([tenantId, companyId])
+  @@index([tenantId, planId])
+}
+model Invoice {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  companyId String
+  company Company @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: Restrict)
+  invoiceNumber String
+  amount Decimal @db.Decimal(14,2)
+  tax Decimal @default(0) @db.Decimal(14,2)
+  currency String @default("USD")
+  status String @default("DRAFT")
+  dueDate DateTime
+  issuedAt DateTime?
+  paidAt DateTime?
+  stripeInvoiceId String?
+  payments Payment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([tenantId, id])
+  @@unique([tenantId, invoiceNumber])
+  @@index([tenantId, status, dueDate])
+  @@index([tenantId, companyId])
+  @@index([tenantId, createdAt])
+}
+model Payment {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  invoiceId String
+  invoice Invoice @relation(fields: [tenantId, invoiceId], references: [tenantId, id], onDelete: Restrict)
+  recordedById String?
+  recordedBy User? @relation(fields: [tenantId, recordedById], references: [tenantId, id], onDelete: SetNull)
+  amount Decimal @db.Decimal(14,2)
+  paymentMethod String
+  transactionId String?
+  paidAt DateTime @default(now())
+  stripeEventId String? @unique
+  createdAt DateTime @default(now())
+  @@index([tenantId, invoiceId, paidAt])
+  @@index([tenantId, paidAt])
 }

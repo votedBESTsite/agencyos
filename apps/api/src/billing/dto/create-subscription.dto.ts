@@ -1,0 +1,1 @@
+import{ApiProperty,ApiPropertyOptional}from'@nestjs/swagger';import{IsISO8601,IsOptional,IsString}from'class-validator';export class CreateSubscriptionDto{@ApiProperty()@IsString()planId!:string;@ApiProperty()@IsString()companyId!:string;@ApiProperty()@IsISO8601()startsAt!:string;@ApiPropertyOptional()@IsOptional()@IsISO8601()endsAt?:string}
