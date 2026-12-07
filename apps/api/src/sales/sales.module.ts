@@ -1,0 +1,1 @@
+import{Module}from'@nestjs/common';import{ProposalsModule}from'./proposals/proposals.module';import{ContractsModule}from'./contracts/contracts.module';@Module({imports:[ProposalsModule,ContractsModule]})export class SalesModule{}

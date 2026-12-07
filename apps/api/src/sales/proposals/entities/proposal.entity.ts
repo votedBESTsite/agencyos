@@ -1,0 +1,1 @@
+export interface ProposalEntity{id:string;tenantId:string;title:string;content:string;amount:string|null;currency:string;status:'DRAFT'|'SENT'|'VIEWED'|'ACCEPTED'|'REJECTED';companyId:string|null;contactId:string|null;createdById:string;createdAt:Date;updatedAt:Date}

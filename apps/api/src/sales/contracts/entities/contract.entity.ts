@@ -1,0 +1,1 @@
+export interface ContractEntity{id:string;tenantId:string;title:string;content:string;status:'DRAFT'|'PENDING'|'SIGNED'|'EXPIRED'|'CANCELLED';documentKey:string|null;signatureRequestId:string|null;createdAt:Date;updatedAt:Date}

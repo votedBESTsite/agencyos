@@ -1,0 +1,1 @@
+import{Module}from'@nestjs/common';import{ContractsService}from'./contracts.service';import{ContractsController}from'./contracts.controller';import{FileStorageService}from'../../documents/file-storage.service';@Module({providers:[ContractsService,FileStorageService],controllers:[ContractsController]})export class ContractsModule{}
