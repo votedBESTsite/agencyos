@@ -1,6 +1,8 @@
 node_modules/
 dist/
+.next/
 .env
 coverage/
+storage/
 *.log
 .DS_Store

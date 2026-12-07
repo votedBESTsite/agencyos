@@ -1,0 +1,1 @@
+import{ApiPropertyOptional}from'@nestjs/swagger';import{IsISO8601,IsOptional,IsString}from'class-validator';export class UpdateTimeEntryDto{@ApiPropertyOptional()@IsOptional()@IsString()notes?:string;@ApiPropertyOptional()@IsOptional()@IsISO8601()entryDate?:string;@ApiPropertyOptional()@IsOptional()billable?:boolean}

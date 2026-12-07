@@ -1,0 +1,134 @@
+model Project {
+  id          String      @id @default(cuid())
+  tenantId    String
+  tenant      Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  companyId   String?
+  company     Company?    @relation(fields: [tenantId, companyId], references: [tenantId, id], onDelete: SetNull)
+  name        String
+  description String?
+  status      String      @default("PLANNED")
+  budget      Decimal?    @db.Decimal(14, 2)
+  startDate   DateTime?
+  dueDate     DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  tasks       Task[]
+  milestones  Milestone[]
+  sprints     Sprint[]
+  documents   Document[]
+  @@unique([tenantId, id])
+  @@index([tenantId, status])
+  @@index([tenantId, name])
+  @@index([tenantId, dueDate])
+  @@index([tenantId, createdAt])
+}
+
+model Task {
+  id           String    @id @default(cuid())
+  tenantId     String
+  projectId    String
+  project      Project   @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade)
+  sprintId     String?
+  sprint       Sprint?   @relation(fields: [tenantId, sprintId], references: [tenantId, id], onDelete: SetNull)
+  assignedToId String?
+  assignee     User?     @relation(fields: [tenantId, assignedToId], references: [tenantId, id], onDelete: SetNull)
+  title        String
+  description  String?
+  priority     String    @default("MEDIUM")
+  status       String    @default("TODO")
+  dueDate      DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  timeEntries  TimeEntry[]
+  documents    Document[]
+  @@unique([tenantId, id])
+  @@index([tenantId, projectId, status])
+  @@index([tenantId, assignedToId, status])
+  @@index([tenantId, dueDate])
+  @@index([tenantId, createdAt])
+}
+
+model Milestone {
+  id          String    @id @default(cuid())
+  tenantId    String
+  projectId   String
+  project     Project   @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade)
+  name        String
+  dueDate     DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  @@unique([tenantId, id])
+  @@index([tenantId, projectId, dueDate])
+}
+
+model Sprint {
+  id        String    @id @default(cuid())
+  tenantId  String
+  projectId String
+  project   Project   @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade)
+  name      String
+  startDate DateTime
+  endDate   DateTime
+  tasks     Task[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  @@unique([tenantId, id])
+  @@index([tenantId, projectId, startDate, endDate])
+}
+
+model TimeEntry {
+  id        String   @id @default(cuid())
+  tenantId  String
+  taskId    String
+  task      Task     @relation(fields: [tenantId, taskId], references: [tenantId, id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [tenantId, userId], references: [tenantId, id], onDelete: Cascade)
+  hours     Decimal  @db.Decimal(8, 2)
+  billable  Boolean  @default(true)
+  notes     String?
+  entryDate DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([tenantId, userId, entryDate])
+  @@index([tenantId, taskId, entryDate])
+  @@index([tenantId, entryDate])
+}
+
+model Document {
+  id           String            @id @default(cuid())
+  tenantId     String
+  tenant       Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  projectId    String?
+  project      Project?          @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: SetNull)
+  taskId       String?
+  task         Task?             @relation(fields: [tenantId, taskId], references: [tenantId, id], onDelete: SetNull)
+  uploadedById String
+  uploadedBy   User              @relation(fields: [tenantId, uploadedById], references: [tenantId, id], onDelete: Restrict)
+  name         String
+  mimeType     String
+  size         Int
+  storageKey   String
+  versions     DocumentVersion[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  @@unique([tenantId, id])
+  @@index([tenantId, projectId, createdAt])
+  @@index([tenantId, taskId, createdAt])
+}
+
+model DocumentVersion {
+  id         String   @id @default(cuid())
+  tenantId   String
+  documentId String
+  document   Document @relation(fields: [tenantId, documentId], references: [tenantId, id], onDelete: Cascade)
+  version    Int
+  name       String
+  mimeType   String
+  size       Int
+  storageKey String
+  createdById String
+  createdAt  DateTime @default(now())
+  @@unique([tenantId, documentId, version])
+  @@index([tenantId, documentId, createdAt])
+}

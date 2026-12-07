@@ -1,0 +1,1 @@
+export interface ProjectEntity{id:string;tenantId:string;companyId:string|null;name:string;description:string|null;status:string;budget:string|null;startDate:Date|null;dueDate:Date|null;createdAt:Date;updatedAt:Date}

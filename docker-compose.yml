@@ -16,6 +16,10 @@ services:
       JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-this-now-please}
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@agencyos.local}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe123!}
+      DOCUMENT_STORAGE_PATH: /workspace/storage/documents
+    volumes: [agencyos_documents:/workspace/storage/documents]
     ports: ['4000:4000']
     depends_on:
       postgres: { condition: service_healthy }
+volumes:
+  agencyos_documents:

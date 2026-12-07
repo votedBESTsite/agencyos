@@ -1,0 +1,1 @@
+import{ApiProperty,ApiPropertyOptional}from'@nestjs/swagger';import{IsISO8601,IsOptional,IsString,MaxLength}from'class-validator';export class CreateSprintDto{@ApiProperty()@IsString()@MaxLength(180)name!:string;@ApiProperty()@IsString()projectId!:string;@ApiProperty()@IsISO8601()startDate!:string;@ApiProperty()@IsISO8601()endDate!:string}

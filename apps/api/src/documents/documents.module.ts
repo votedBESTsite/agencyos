@@ -1,0 +1,1 @@
+import{Module}from'@nestjs/common';import{DocumentsService}from'./documents.service';import{FileStorageService}from'./file-storage.service';import{DocumentsController}from'./documents.controller';@Module({providers:[DocumentsService,FileStorageService],controllers:[DocumentsController]})export class DocumentsModule{}

@@ -1,0 +1,1 @@
+export interface TaskEntity{id:string;tenantId:string;projectId:string;title:string;description:string|null;priority:string;status:string;assignedToId:string|null;dueDate:Date|null;createdAt:Date;updatedAt:Date}
