@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: agencyos, POSTGRES_PASSWORD: agencyos, POSTGRES_DB: agencyos }
+    ports: ['5432:5432']
+    healthcheck:
+      test: ['CMD-SHELL','pg_isready -U agencyos -d agencyos']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: { context: ., dockerfile: infrastructure/docker/api.Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://agencyos:agencyos@postgres:5432/agencyos?schema=public
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-this-now-please}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@agencyos.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe123!}
+    ports: ['4000:4000']
+    depends_on:
+      postgres: { condition: service_healthy }

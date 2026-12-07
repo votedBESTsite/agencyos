@@ -1,0 +1,1 @@
+import { Injectable,NotFoundException } from '@nestjs/common';import { PrismaService } from '../database/prisma.service';@Injectable()export class TenantsService{constructor(private readonly prisma:PrismaService){}async get(id:string){const t=await this.prisma.tenant.findUnique({where:{id}});if(!t)throw new NotFoundException('Tenant not found');return t}}

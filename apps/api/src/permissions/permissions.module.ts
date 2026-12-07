@@ -1,0 +1,1 @@
+import { Module } from '@nestjs/common';import { PermissionsController } from './permissions.controller';import { PermissionsService } from './permissions.service';import { JwtStrategy } from '../auth/strategies/jwt.strategy';@Module({controllers:[PermissionsController],providers:[PermissionsService,JwtStrategy]})export class PermissionsModule{}

@@ -1,0 +1,1 @@
+import { Module } from '@nestjs/common';import { TenantsController } from './tenants.controller';import { TenantsService } from './tenants.service';import { JwtStrategy } from '../auth/strategies/jwt.strategy';@Module({controllers:[TenantsController],providers:[TenantsService,JwtStrategy]})export class TenantsModule{}

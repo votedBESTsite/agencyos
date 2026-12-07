@@ -1,0 +1,1 @@
+import { ApiProperty } from '@nestjs/swagger';import { IsEmail,IsString,MinLength,MaxLength } from 'class-validator';export class CreateUserDto{@ApiProperty()@IsEmail()email!:string;@ApiProperty()@IsString()@MaxLength(80)firstName!:string;@ApiProperty()@IsString()@MaxLength(80)lastName!:string;@ApiProperty({minLength:12})@IsString()@MinLength(12)@MaxLength(128)password!:string}
