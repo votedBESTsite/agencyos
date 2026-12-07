@@ -1,0 +1,1 @@
+export interface AgentRunEntity{id:string;tenantId:string;agentId:string;conversationId:string|null;userId:string;status:'RUNNING'|'SUCCEEDED'|'FAILED';input:string;output:string|null;costUsd:string;latencyMs:number|null;createdAt:Date}

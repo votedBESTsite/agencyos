@@ -1,0 +1,1 @@
+import{ApiProperty,ApiPropertyOptional}from'@nestjs/swagger';import{IsOptional,IsString,MaxLength}from'class-validator';export class UpsertMemoryDto{@ApiProperty()@IsString()@MaxLength(160)agentId!:string;@ApiProperty()@IsString()@MaxLength(160)key!:string;@ApiProperty()@IsString()@MaxLength(10000)value!:string;@ApiPropertyOptional()@IsOptional()@IsString()userId?:string}
