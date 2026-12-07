@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="publisher" title="Publisher Profile" fields={['name','description','supportUrl','verifiedAt']}/>}

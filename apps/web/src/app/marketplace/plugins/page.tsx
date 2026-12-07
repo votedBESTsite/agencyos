@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="marketplace/plugins" title="Marketplace Plugins" fields={['name','summary','version','price','status','rating']}/>}

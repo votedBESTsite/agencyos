@@ -1,0 +1,3 @@
+export interface PluginEntity{id:string;publisherTenantId:string;publisherId:string;categoryId:string|null;name:string;slug:string;summary:string;description:string;version:string;price:string;status:'DRAFT'|'REVIEW'|'PUBLISHED'|'SUSPENDED'|'DEPRECATED';deletedAt:Date|null}
+export interface PluginVersionEntity{id:string;pluginId:string;version:string;changelog:string;downloadUrl:string;minimumCoreVersion:string|null;maximumCoreVersion:string|null;signature:string;publishedAt:Date|null}
+export interface PluginInstallEntity{id:string;tenantId:string;pluginId:string;versionId:string;installedAt:Date;enabled:boolean;settings:Record<string,unknown>}

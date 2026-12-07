@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="marketplace/integrations" title="Integrations" fields={['provider','name','authType','version','capabilities','docsUrl']}/>}

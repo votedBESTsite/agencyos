@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="marketplace/templates?kind=AI_AGENT" title="AI Agent Store" fields={['name','slug','kind','price']}/>}

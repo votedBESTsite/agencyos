@@ -1,0 +1,1 @@
+import EcommerceTable from'@/components/ecommerce-table';export default function Page(){return <EcommerceTable endpoint="developer/revenue" title="Developer Revenue" fields={['type','provider','amount','transactions']}/>}

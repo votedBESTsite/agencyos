@@ -1,0 +1,2 @@
+export interface PluginLifecycle {onInstall?():Promise<void>;onUninstall?():Promise<void>;onEnable?():Promise<void>;onDisable?():Promise<void>;onUpdate?():Promise<void>;onUpgrade?(fromVersion:string,toVersion:string):Promise<void>}
+export async function runLifecycle(plugin:PluginLifecycle,event:'onInstall'|'onUninstall'|'onEnable'|'onDisable'|'onUpdate'|'onUpgrade',...args:unknown[]){const hook=plugin[event] as ((...values:unknown[])=>Promise<void>)|undefined;if(hook)await hook(...args)}
