@@ -1,0 +1,1 @@
+import AutomationTable from'@/components/automation-table';export default function Page(){return <AutomationTable resource="automation/executions" title="Execution Logs" fields={['workflowId','status','error','createdAt']}/>}

@@ -1,0 +1,1 @@
+import AutomationTable from'@/components/automation-table';export default function Page(){return <AutomationTable resource="automation/webhook-management" title="Webhooks" fields={['name','direction','url','lastCalledAt','enabled']}/>}

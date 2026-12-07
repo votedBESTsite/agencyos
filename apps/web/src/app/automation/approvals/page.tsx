@@ -1,0 +1,1 @@
+import AutomationTable from'@/components/automation-table';export default function Page(){return <AutomationTable resource="automation/approvals" title="Approvals" fields={['workflowId','status','mode','expiresAt','createdAt']}/>}

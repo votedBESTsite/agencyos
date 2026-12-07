@@ -1,0 +1,1 @@
+import{AutomationService}from'./automation.service';describe('Automation webhook signatures',()=>{it('rejects invalid webhook secret',async()=>{const db:any={$queryRawUnsafe:jest.fn().mockResolvedValue([{id:'hook',tenantId:'t1',secretHash:'incorrect'}])};await expect(new AutomationService(db).incomingWebhook('hook','wrong',{})).rejects.toThrow('Invalid webhook secret')})});

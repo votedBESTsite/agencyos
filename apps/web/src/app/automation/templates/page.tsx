@@ -1,0 +1,1 @@
+import AutomationTable from'@/components/automation-table';export default function Page(){return <AutomationTable resource="automation/templates" title="Workflow Templates" fields={['name','description','category']}/>}

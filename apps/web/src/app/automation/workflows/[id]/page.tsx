@@ -1,0 +1,1 @@
+import AutomationTable from'@/components/automation-table';export default async function Page({params}:{params:Promise<{id:string}>}){const{id}=await params;return <AutomationTable resource={`automation/workflows/${id}`} title="Workflow detail" fields={['name','status','currentVersion','definition']}/>}

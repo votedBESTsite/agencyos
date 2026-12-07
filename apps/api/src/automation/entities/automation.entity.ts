@@ -1,0 +1,3 @@
+export interface WorkflowEntity{id:string;tenantId:string;ownerId:string;name:string;status:'DRAFT'|'ACTIVE'|'PAUSED'|'ARCHIVED';currentVersion:number;definition:Record<string,unknown>;deletedAt:Date|null;createdAt:Date;updatedAt:Date}
+export interface WorkflowExecutionEntity{id:string;tenantId:string;workflowId:string;trigger:string;status:'QUEUED'|'RUNNING'|'SUCCEEDED'|'FAILED'|'CANCELLED';input:Record<string,unknown>;output:Record<string,unknown>|null;attempt:number;createdAt:Date;completedAt:Date|null}
+export interface WorkflowTemplateEntity{id:string;name:string;description:string;category:string;definition:Record<string,unknown>}
