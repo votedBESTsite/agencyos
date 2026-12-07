@@ -1,1 +1,1 @@
-export default function Chat(){return <main className="shell"><h1>Team Chat</h1><p>Channel and direct-message interface.</p></main>}
+export default function CommunicationsChat(){return <main className="shell"><h1>Communications Chat</h1><p>Channels and direct messages.</p></main>}

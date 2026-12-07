@@ -1,1 +1,1 @@
-export default function Email(){return <main className="shell"><h1>Email Communications</h1><p>Send transactional email and manage templates.</p></main>}
+export default function CommunicationsEmail(){return <main className="shell"><h1>Email</h1><p>Transactional email and templates.</p></main>}

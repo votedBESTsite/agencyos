@@ -1,1 +1,1 @@
-export default function Inbox(){return <main className="shell"><h1>Communications Inbox</h1><p>Unified email, SMS, notifications, and chat history.</p></main>}
+export default function CommunicationsPage(){return <main className="shell"><h1>Communication Inbox</h1><p>Unified email, SMS, chat, and notification history.</p></main>}
