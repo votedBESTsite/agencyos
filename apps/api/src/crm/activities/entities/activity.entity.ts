@@ -1,0 +1,1 @@
+export interface ActivityEntity{id:string;tenantId:string;type:string;subject:string;description:string|null;relatedType:string|null;relatedId:string|null;dueAt:Date|null;completedAt:Date|null;createdAt:Date;updatedAt:Date}

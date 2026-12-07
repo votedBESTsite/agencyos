@@ -1,0 +1,1 @@
+import { Controller } from '@nestjs/common';import { crmController } from '../crm-controller.factory';import { CompaniesService } from './companies.service';const Base=crmController({} as CompaniesService,'companies','crm.companies');@Controller('companies')export class CompaniesController extends Base{}

@@ -1,0 +1,1 @@
+import { Injectable } from '@nestjs/common';import { PrismaService } from '../../database/prisma.service';import { CrmCrudService } from '../crm-crud.service';import { notesConfig } from './notes.config';@Injectable()export class NotesService extends CrmCrudService{constructor(db:PrismaService){super(db,notesConfig)}}

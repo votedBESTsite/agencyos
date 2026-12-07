@@ -1,0 +1,1 @@
+export interface NoteEntity{id:string;tenantId:string;title:string;content:string;relatedType:string|null;relatedId:string|null;companyId:string|null;contactId:string|null;leadId:string|null;opportunityId:string|null;createdAt:Date;updatedAt:Date}

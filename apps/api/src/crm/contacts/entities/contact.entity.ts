@@ -1,0 +1,1 @@
+export interface ContactEntity{id:string;tenantId:string;companyId:string|null;firstName:string;lastName:string;email:string|null;phone:string|null;title:string|null;description:string|null;createdAt:Date;updatedAt:Date}

@@ -1,0 +1,1 @@
+export interface LeadEntity{id:string;tenantId:string;companyId:string|null;firstName:string;lastName:string;email:string|null;phone:string|null;source:string|null;status:string;description:string|null;createdAt:Date;updatedAt:Date}

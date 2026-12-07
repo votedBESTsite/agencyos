@@ -1,0 +1,1 @@
+export interface OpportunityEntity{id:string;tenantId:string;companyId:string|null;name:string;stage:string;amount:string|null;currency:string;probability:number;expectedCloseAt:Date|null;description:string|null;createdAt:Date;updatedAt:Date}

@@ -1,0 +1,1 @@
+import { CrmConfig } from '../crm-crud.service';export const companiesConfig:CrmConfig={model:'company',entity:'company',permission:'crm.companies',searchable:['name','domain','industry'],filterable:['industry'],sortable:['name','industry','createdAt','updatedAt'],writable:['name','domain','industry','phone','website','address','description']};

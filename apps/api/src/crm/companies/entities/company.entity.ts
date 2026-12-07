@@ -1,0 +1,1 @@
+export interface CompanyEntity { id:string; tenantId:string; name:string; domain:string|null; industry:string|null; phone:string|null; website:string|null; address:string|null; description:string|null; createdAt:Date; updatedAt:Date }
